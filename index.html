@@ -921,6 +921,28 @@ a:focus-visible, button:focus-visible{
 @media (prefers-reduced-motion: reduce){
   .reveal-up{ opacity:1; transform:none; filter:none; transition:none; }
 }
+
+/* ---------- Partnership band ---------- */
+.partners{ background:#f5f7fb; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:48px 0; }
+.partners-inner{ display:grid; grid-template-columns:minmax(220px,0.8fr) 2fr; gap:48px; align-items:center; }
+.partners h2{ font-size:clamp(24px,2.4vw,30px); font-weight:700; margin-bottom:8px; }
+.partners-lede{ color:var(--muted); font-size:15px; line-height:1.6; max-width:34ch; }
+.partners-logos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.partners-logos li{
+  background:#fff; border:1px solid var(--line); border-radius:12px;
+  height:120px; padding:20px 24px;
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.partners-logos li:hover{ transform:translateY(-3px); box-shadow:0 14px 28px -18px rgba(14,30,64,0.35); }
+.partners-logos img{ display:block; width:auto; height:auto; max-width:100%; max-height:var(--h); }
+@media (max-width:900px){ .partners-inner{ grid-template-columns:1fr; gap:24px; } }
+@media (max-width:640px){
+  .partners{ padding:40px 0; }
+  .partners-logos{ grid-template-columns:1fr; gap:10px; }
+  .partners-logos li{ height:78px; padding:14px 20px; }
+  .partners-logos img{ max-height:calc(var(--h) * 0.85); }
+}
 </style>
 </head>
 <body>
@@ -967,6 +989,21 @@ a:focus-visible, button:focus-visible{
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </div>
+    </div>
+  </section>
+
+  <!-- PARTNERSHIP -->
+  <section class="partners" aria-labelledby="partners-title">
+    <div class="wrap partners-inner">
+      <div>
+        <h2 id="partners-title">Partnership</h2>
+        <p class="partners-lede">We work alongside trusted manufacturers to supply quality equipment for our clients' operations.</p>
+      </div>
+      <ul class="partners-logos">
+        <li><img src="partners/georgin.png" alt="Georgin" style="--h:64px" loading="lazy"></li>
+        <li><img src="partners/spanset.png" alt="SpanSet" style="--h:28px" loading="lazy"></li>
+        <li><img src="partners/amazon-filters.png" alt="Amazon Filters Ltd." style="--h:26px" loading="lazy"></li>
+      </ul>
     </div>
   </section>
 
